@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "lang": "ko",
+  "name": "친환경인증 사후관리앱 V3.7",
+  "short_name": "사후관리",
+  "description": "인증현황 조회 · 생산과정조사 · 유통조사 현장 업무앱 (국립농산물품질관리원)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2d6a2d",
+  "theme_color": "#2d6a2d",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
