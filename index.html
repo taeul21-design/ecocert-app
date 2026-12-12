@@ -105,6 +105,7 @@ table.t th{background:#f4f7f3;color:#355;font-weight:700;white-space:nowrap}
 .prod-item{border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px;background:#fff}
 .hide{display:none!important}
 #print{display:none}
+input[data-pw]{-webkit-text-security:disc;text-security:disc;letter-spacing:2px}
 .exitbtn{width:100%;border:2px solid #c62828;background:#fff;color:#c62828;border-radius:12px;min-height:54px;font-size:16px;font-weight:800;cursor:pointer;margin:4px 0 12px}
 #exitScr{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#173d17,#2d6a2d);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
 #exitScr.on{display:flex}#exitScr .big{font-size:64px}#exitScr h2{margin:10px 0 6px;font-size:22px}#exitScr p{opacity:.9;font-size:14.5px;line-height:1.7;max-width:420px}
@@ -278,8 +279,8 @@ dl.faq dt{font-weight:700;margin-top:10px}dl.faq dd{margin:3px 0 0 0;color:#444}
    <div id="encBox">
     <label class="row" style="font-size:14px;margin-top:6px"><input type="checkbox" id="encParcel" style="flex:0;width:20px;height:20px"> 필지 지번까지 암호화 (선택 · 길찾기 때 잠금 해제 필요)</label>
     <div class="grid2">
-     <div><label class="l">암호(6자 이상)</label><input class="inp" type="password" id="encPw1" autocomplete="new-password"></div>
-     <div><label class="l">암호 확인</label><input class="inp" type="password" id="encPw2" autocomplete="new-password"></div>
+     <div><label class="l">암호(6자 이상)</label><input class="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-pw="1" id="encPw1"></div>
+     <div><label class="l">암호 확인</label><input class="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-pw="1" id="encPw2"></div>
     </div>
     <div class="muted" style="margin-top:6px">※ 암호화해도 <b>시·군·구·읍·면·동(리)</b> 단위 지역은 검색용으로 남깁니다. 암호는 기기에 저장되지 않으며, 분실 시 원본 파일을 새 암호로 다시 올리면 됩니다. 암호는 담당자 본인만 알고 공유하지 마세요.</div>
     <div id="plainWarn"></div>
@@ -896,7 +897,7 @@ async function batchUpload(files){
  $('#mBody').innerHTML=`<div class="tw"><table class="t"><tr><th>파일</th><th>판별 결과</th></tr>${items.map((x,i)=>`<tr><td style="word-break:break-all">${esc(x.f.name)}${x.note?`<div class="muted">${esc(x.note)}</div>`:''}${x.err?`<div style="color:var(--bad)">읽기 오류</div>`:''}</td>
  <td style="min-width:132px"><select class="inp" style="min-height:40px;font-size:14px;padding:6px 8px" onchange="S.batch[${i}].k=this.value">${Object.entries(KIND_LABEL).map(([k,l])=>`<option value="${k}" ${k===x.k?'selected':''} ${k!=='skip'&&!x.wb?'disabled':''}>${l}</option>`).join('')}</select></td></tr>`).join('')}</table></div>
  <div class="muted" style="margin:8px 0">같은 종류가 여러 개면 첫 파일은 현재 업로드 방식(<b>${S.upMode==='merge'?'추가·수정':'전체 교체'}</b>), 이후 파일은 <b>추가·수정</b>으로 반영합니다. 파일명에 '수동·서식'이 들어간 파일은 마지막에 반영합니다.</div>
- ${needPw?`<div class="alert yel" style="margin:0 0 8px"><span>🔐</span><div style="flex:1"><b>농가 상세현황 ${mergeFarm()?'기존 암호':'암호화 암호'}</b><div class="grid2"><input class="inp" type="password" id="bPw1" placeholder="암호(6자 이상)">${mergeFarm()?'':'<input class="inp" type="password" id="bPw2" placeholder="암호 확인">'}</div></div></div>`:''}
+ ${needPw?`<div class="alert yel" style="margin:0 0 8px"><span>🔐</span><div style="flex:1"><b>농가 상세현황 ${mergeFarm()?'기존 암호':'암호화 암호'}</b><div class="grid2"><input class="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-pw="1" id="bPw1" placeholder="암호(6자 이상)">${mergeFarm()?'':'<input class="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-pw="1" id="bPw2" placeholder="암호 확인">'}</div></div></div>`:''}
  <button class="btn full" onclick="batchRun()">⬆️ 이대로 올리기</button>`;
 }
 async function batchRun(){
@@ -987,7 +988,7 @@ function updLock(){
 async function lockToggle(){
  if(!S.cryptoMeta){toast(S.farms.length?'농가 데이터가 암호화되어 있지 않습니다':'농가 데이터가 없습니다');return}
  if(S.key){lockNow();toast('개인정보를 잠갔습니다');return}
- openModal('🔐 개인정보 잠금 해제',`<label class="l">업로드 시 설정한 암호</label><input class="inp" type="password" id="unPw" autocomplete="current-password"><button class="btn full" style="margin-top:12px" id="unBtn">해제</button><div class="muted" style="margin-top:8px">해제 후 ${S.settings.lock}분 동안 사용하지 않으면 자동으로 잠깁니다.</div>`);
+ openModal('🔐 개인정보 잠금 해제',`<label class="l">업로드 시 설정한 암호</label><input class="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-pw="1" id="unPw"><button class="btn full" style="margin-top:12px" id="unBtn">해제</button><div class="muted" style="margin-top:8px">해제 후 ${S.settings.lock}분 동안 사용하지 않으면 자동으로 잠깁니다.</div>`);
  setTimeout(()=>$('#unPw').focus(),100);
  const go2=async()=>{
   const pw=$('#unPw').value;$('#unBtn').disabled=true;$('#unBtn').textContent='확인 중…';

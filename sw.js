@@ -1,6 +1,6 @@
 // 친환경인증 사후관리 사후관리앱 V3.7 최종판 - 오프라인 캐시
 // 화면(HTML)은 네트워크 우선(새 버전 즉시 적용, 3초 안에 응답 없으면 캐시), 나머지는 캐시 우선
-const CACHE='naqs-eco-v3.7-final';
+const CACHE='naqs-eco-v3.7-final2';
 const ASSETS=['./','./index.html','./xlsx.full.min.js','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
